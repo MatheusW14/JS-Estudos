@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Cinema CineMax</title>
+    <style>
+        body { font-family: 'Verdana', sans-serif; padding: 20px; background-color: #222; color: #fff; }
+        .painel { background: #333; border: 1px solid #555; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        h3 { border-bottom: 2px solid #e50914; padding-bottom: 10px; color: #e50914; }
+        input, select, button { margin: 5px 0; padding: 10px; width: 100%; box-sizing: border-box; }
+        button { background-color: #e50914; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #b20710; }
+        label { font-size: 0.9em; color: #ccc; }
+        .saida-dados { background: #000; color: #0f0; padding: 10px; font-family: monospace; border: 1px solid #0f0; }
+    </style>
+</head>
+<body>
+
+    <h1>🎬 CineMax System</h1>
+
+    <div class="painel">
+        <h3>1. Catálogo de Filmes</h3>
+        <input type="text" id="tituloFilme" placeholder="Nome do Filme (Ex: Avatar 2)">
+        <input type="text" id="generoFilme" placeholder="Gênero (Ação, Drama...)">
+        <button id="btCadFilme">Salvar Filme</button>
+    </div>
+
+    <div class="painel">
+        <h3>2. Abrir Sessão</h3>
+        <label>Escolha o Filme:</label>
+        <input type="text" id="buscaFilmeSessao" placeholder="Digite o nome do filme cadastrado">
+        
+        <label>Dados da Sala:</label>
+        <input type="number" id="salaSessao" placeholder="Número da Sala (Ex: 5)">
+        <input type="time" id="horarioSessao">
+        <input type="number" id="precoBase" placeholder="Preço Base do Ingresso (R$)">
+
+        <button id="btCriarSessao">Abrir Sessão</button>
+    </div>
+
+    <div class="painel">
+        <h3>3. Bilheteria (Venda de Ingressos)</h3>
+        
+        <label>Buscar Sessão (pelo Filme):</label>
+        <input type="text" id="buscaSessaoVenda" placeholder="Nome do Filme da Sessão">
+        
+        <label>Dados da Venda:</label>
+        <input type="text" id="assento" placeholder="Assento (Ex: A1, B5...)">
+        
+        <label>Tipo de Ingresso:</label>
+        <select id="tipoIngresso">
+            <option value="Inteira">Inteira (Preço Cheio)</option>
+            <option value="Meia">Meia-Entrada (50% Desconto)</option>
+            <option value="VIP">VIP (+ R$ 20,00 Taxa)</option>
+        </select>
+
+        <button id="btVender">Vender Ingresso</button>
+    </div>
+
+    <div class="painel">
+        <h3>Relatórios</h3>
+        <button id="btRelatorioSessoes">Ver Sessões Ativas</button>
+        <button id="btRelatorioVendas">Ver Vendas Realizadas</button>
+        <br><br>
+        <div id="areaRelatorio" class="saida-dados">...</div>
+    </div>
+
+    <script src="cinema.js"></script>
+</body>
+</html>

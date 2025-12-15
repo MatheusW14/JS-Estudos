@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Biblioteca</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .painel { border: 1px solid #999; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        input, button { margin: 5px; padding: 5px; }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Biblioteca da Escola</h1>
+
+    <div class="painel">
+        <h3>1. Cadastrar Novo Item</h3>
+        
+        <label>Tipo:</label>
+        <input type="radio" name="tipoPub" id="radioLivro" checked> Livro
+        <input type="radio" name="tipoPub" id="radioRevista"> Revista
+        <br><br>
+
+        <input type="text" id="titulo" placeholder="Título da Obra">
+        <input type="number" id="ano" placeholder="Ano de Publicação">
+
+        <div id="divradioLivro">
+            <input type="text" id="autor" placeholder="Nome do Autor">
+        </div>
+
+        <div id="divradioRevista" style="display: none;">
+            <input type="number" id="edicao" placeholder="Número da Edição">
+        </div>
+
+        <button id="btCadastrar">Salvar no Acervo</button>
+    </div>
+
+    <div class="painel">
+        <h3>2. Controle de Empréstimos</h3>
+        <input type="text" id="nomeAluno" placeholder="Nome do Aluno">
+        <input type="text" id="tituloBusca" placeholder="Título do Livro/Revista">
+        
+        <br>
+        <button id="btEmprestar">Realizar Empréstimo</button>
+        <button id="btDevolver">Realizar Devolução</button>
+    </div>
+
+    <div class="painel">
+        <h3>Relatórios</h3>
+        <button id="btListarAcervo">Ver Acervo Completo</button>
+        <button id="btListarEmprestados">Ver Itens Emprestados</button>
+        <br><br>
+        <div id="areaRelatorio" style="background: #eee; padding: 10px; min-height: 50px;"></div>
+    </div>
+
+    <script src="biblioteca.js"></script>
+</body>
+</html>

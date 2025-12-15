@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica Médica Complexa</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #e0f7fa; }
+        .painel { background: white; border: 1px solid #00acc1; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        input, select, button { margin: 5px 0; padding: 10px; width: 100%; box-sizing: border-box; }
+        h3 { margin-top: 0; color: #006064; }
+        label { font-weight: bold; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1> Sistema de Gestão Clínica</h1>
+
+    <div class="painel">
+        <h3>1. Cadastrar Médico</h3>
+        <input type="text" id="nomeMedico" placeholder="Nome do Médico">
+        <input type="text" id="crm" placeholder="CRM (Ex: 12345)">
+        
+        <label>Especialidade (Define o preço base):</label>
+        <select id="especialidade">
+            <option value="Clinico">Clínico Geral (R$ 200)</option>
+            <option value="Cardiologista">Cardiologista (R$ 400)</option>
+            <option value="Cirurgiao">Cirurgião (R$ 800)</option>
+        </select>
+
+        <button id="btCadMedico">Salvar Médico</button>
+    </div>
+
+    <div class="painel">
+        <h3>2. Cadastrar Paciente</h3>
+        <input type="text" id="nomePaciente" placeholder="Nome do Paciente">
+        <input type="text" id="cpf" placeholder="CPF">
+        
+        <label>Possui Convênio?</label>
+        <input type="radio" name="convenio" id="radioParticular" checked> Particular (Preço Cheio)
+        <input type="radio" name="convenio" id="radioConvenio"> Convênio (Paga só 30%)
+        
+        <button id="btCadPaciente">Salvar Paciente</button>
+    </div>
+
+    <div class="painel">
+        <h3>3. Agendamento de Consultas</h3>
+        <input type="text" id="buscaMedico" placeholder="Nome do Médico">
+        <input type="text" id="buscaPaciente" placeholder="Nome do Paciente">
+        
+        <button id="btAgendar">Agendar Consulta</button>
+        <hr>
+        <input type="text" id="buscaPacienteFinalizar" placeholder="Nome do Paciente para Finalizar">
+        <button id="btFinalizar" style="background-color: #ffcc80;">Finalizar Atendimento (Calcular Valor)</button>
+    </div>
+
+    <div class="painel">
+        <h3>Relatórios</h3>
+        <button id="btRelatorioMedicos">Listar Médicos</button>
+        <button id="btRelatorioPacientes">Listar Pacientes</button>
+        <button id="btRelatorioConsultas">Listar Consultas (JSON)</button>
+        
+        <br><br>
+        <div id="areaRelatorio" style="background: #333; color: #fff; padding: 15px; font-family: monospace;"></div>
+    </div>
+
+    <script src="clinica.js"></script>
+</body>
+</html>

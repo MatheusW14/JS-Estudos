@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Hotel</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .painel { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; }
+        input, button { margin: 5px; padding: 5px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1> Sistema de Hotel Rotativo</h1>
+
+    <div class="painel">
+        <h3>Realizar Check-in</h3>
+        
+        <label>Tipo de Quarto:</label>
+        <input type="radio" name="tipo" id="radioSimples" checked> Simples
+        <input type="radio" name="tipo" id="radioLuxo"> Luxo
+        <br><br>
+
+        <input type="text" id="nomeHospede" placeholder="Nome do Hóspede">
+        <input type="text" id="cpfHospede" placeholder="CPF">
+        <input type="number" id="numeroQuarto" placeholder="Número do Quarto">
+
+        <div id="divradioSimples">
+            <label>Tem Ar Condicionado?</label>
+            <select id="inputAr">
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+        </div>
+
+        <div id="divradioLuxo" style="display: none;">
+            <label>Tem Hidromassagem?</label>
+            <select id="inputHidro">
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+        </div>
+
+        <button id="btCheckIn">Fazer Check-in</button>
+    </div>
+
+    <div class="painel">
+        <h3>Realizar Check-out</h3>
+        <input type="number" id="quartoSaida" placeholder="Número do Quarto para sair">
+        <button id="btCheckOut">Fazer Check-out</button>
+    </div>
+
+    <div class="painel">
+        <h3>Relatórios</h3>
+        <button id="btListarHospedes">Listar Hóspedes Atuais</button>
+        <button id="btHistorico">Histórico Geral</button>
+        <br><br>
+        <div id="relatorios" style="background: #f0f0f0; padding: 10px;"></div>
+    </div>
+
+    <script src="hotel.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Pet Shop</title>
+    <style>
+        body { font-family: Verdana, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .painel { background: white; border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        input, select, button { margin: 5px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        .inline-radio { width: auto; }
+    </style>
+</head>
+<body>
+
+    <h1> Pet Shop: Banho & Tosa</h1>
+
+    <div class="painel">
+        <h3>1. Cadastrar Novo Pet</h3>
+        
+        <label>Tipo de Animal:</label>
+        <input type="radio" name="tipoAnimal" id="radioCachorro" class="inline-radio" checked> Cachorro
+        <input type="radio" name="tipoAnimal" id="radioGato" class="inline-radio"> Gato
+        
+        <label>Dados Básicos:</label>
+        <input type="text" id="nomePet" placeholder="Nome do Pet (ex: Rex)">
+        <input type="text" id="nomeDono" placeholder="Nome do Dono">
+
+        <div id="divradioCachorro">
+            <label>Porte do Cachorro:</label>
+            <select id="selectPorte">
+                <option value="Pequeno">Pequeno</option>
+                <option value="Medio">Médio</option>
+                <option value="Grande">Grande</option>
+            </select>
+        </div>
+
+        <div id="divradioGato" style="display: none;">
+            <label>Tipo de Pelagem:</label>
+            <select id="selectPelagem">
+                <option value="Curta">Curta</option>
+                <option value="Longa">Longa</option>
+                <option value="Sem Pelo">Sem Pelo (Sphynx)</option>
+            </select>
+        </div>
+
+        <button id="btCadastrar">Cadastrar Pet</button>
+    </div>
+
+    <div class="painel">
+        <h3>2. Agendar Serviço</h3>
+        <input type="text" id="buscaNomePet" placeholder="Nome do Pet para Agendar">
+        
+        <label>Serviço:</label>
+        <select id="tipoServico">
+            <option value="Banho">Banho</option>
+            <option value="Tosa">Tosa</option>
+            <option value="Consulta Veterinária">Consulta Veterinária</option>
+        </select>
+
+        <button id="btAgendar">Agendar Serviço</button>
+        <button id="btConcluir">Concluir Serviço (Baixa)</button>
+    </div>
+
+    <div class="painel">
+        <h3>Relatórios do Sistema</h3>
+        <button id="btListarClientes">Ver Todos os Pets</button>
+        <button id="btListarAgenda">Ver Agenda do Dia</button>
+        
+        <br><br>
+        <label>Saída de Dados (JSON):</label>
+        <div id="areaRelatorio" style="background: #333; color: #0f0; padding: 15px; font-family: monospace; min-height: 50px;">
+            ...
+        </div>
+    </div>
+
+    <script src="petshop.js"></script>
+</body>
+</html>
